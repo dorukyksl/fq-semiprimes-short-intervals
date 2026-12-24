@@ -32,7 +32,7 @@
 \newcommand{\cY}{\mathcal{Y}}
 
 \title[Isotypic Betti bounds and products of two primes in short intervals]{Exponential bounds for isotypic Betti numbers of short-interval varieties, and products of two irreducible polynomials in short intervals over a fixed finite field}
-\author{[Yazar]}
+\author{Doruk Y\"uksel}
 \date{24 December 2026. Draft, not submitted.}
 
 \begin{document}
@@ -95,7 +95,7 @@ $\rho$ of $S_n$ with character $\chi_\rho$ put
 \]
 
 \begin{theorem}\label{thm:A}
-Let $n>m\ge1$, $c\in\kappa^m$, $k\ge0$, and let $\rho$ be a representation of
+Let $n>m\ge1$, $c\in\kappa^m$, $0\le k\le n-m$, and let $\rho$ be a representation of
 $S_n$. Then $\Gamma_j(\rho)$ is a non-negative integer for $1\le j\le n$, and
 \[
 \dim\bigl(\Hc^{\,n-m+k}(X_{n,m,c})\otimes\rho\bigr)^{S_n}\;\le\;\Gamma_{m+k}(\rho)+[k=n-m]\cdot\dim\rho^{S_n}.
@@ -164,6 +164,11 @@ with Lemma~\ref{lem:ten}), and Theorem~\ref{thm:C}. Theorem~\ref{thm:C} is an
 analogue for the modulus $T^{h+1}$ of the problem of representing residue
 classes by products of two primes; for squarefree moduli this is in
 \cite{SawAP,Xie}.
+
+A recent unrefereed deposit of Hayata and Tsushima \cite{HT} on prime tuples
+over fixed finite fields uses, according to its abstract, exterior powers of
+the standard representation and Euler characteristics on general slices; its
+full text was not read, so no priority for that technique is claimed here.
 
 The method of Theorem~\ref{thm:A} is that of \cite[Theorem 4.2.1]{WZ} (weak
 Lefschetz and specialisation), applied to the perverse sheaves
@@ -721,36 +726,42 @@ factorisation for small fields.
 \begin{itemize}
 \item \emph{$p=3$, equality attained.} All $1170$ planes defined over $\F_3$
 were run for $r\le8$ (with $\mu(f)=\chi_2(\operatorname{disc}f)$). The
-coefficient of $T^8$ in $P$ is non-zero for $111$ planes. Four of them were
-continued to $r=10$: $P$ has integer coefficients, degree exactly $8$, leading
-coefficient $\pm3^6$, and the coefficients of $T^9$ and $T^{10}$ vanish (two
-independent checks each), e.g.\ $f_0=T^4+2T^3+T$, $f_1=T^3+T^2$, $f_2=T^3+T+1$
-with $P=1+T-4T^2-13T^3+18T^4+189T^5+567T^7+729T^8$. Two planes with
-apparent degree $7$ were also continued; the coefficients of $T^8,T^9,T^{10}$
-vanish.
-\item \emph{$p=2$, planes over $\F_2$: equality not attained.} All $140$
-planes defined over $\F_2$ were run for $r\le13$. For $119$ of them $P$ is a
-polynomial of degree $0,1,\dots,7$ ($19,22,18,20,12,12,8,8$ planes); for $21$
-planes $P$ is not a polynomial within the computed range (contributions of
-$\Hc^3$, $\Hc^4$). No plane has degree $8$; the maximum is $7$.
-\item \emph{$p=2$, planes over $\F_4$: inconclusive.} Sixteen random planes
-with coefficients in $\F_4$ were run over $\F_{4^k}$, $k\le7$: for $13$ the
-coefficient of $T^7$ vanishes and the apparent degree is at most $6$; two have
-coefficient $\pm2304$ at $T^7$ (not a power of $2$ up to sign, so the degree is
-at least $8$ if $P$ is a polynomial); one is apparently not a polynomial.
-Seven terms cannot confirm degree $8$.
+coefficient of $T^8$ in $P$ is non-zero for $111$ planes; for $96$ of them it
+is $\pm3^6$, $P$ has integer coefficients, and the reciprocal roots of the
+degree-$8$ truncation have absolute values $1,\sqrt3,\sqrt3,3,3,3,3,3$
+(numerically); the other $15$ are visibly not polynomials. Four of the $96$
+were continued to $r=10$: the coefficients of $T^9$ and $T^{10}$ vanish (two
+independent checks each), so $P$ has degree exactly $8$; e.g.\
+$f_0=T^4+2T^3+T$, $f_1=T^3+T^2$, $f_2=T^3+T+1$ with
+$P=1+T-4T^2-13T^3+18T^4+189T^5+567T^7+729T^8$. Two planes with apparent
+degree $7$ were also continued; the coefficients of $T^8,T^9,T^{10}$ vanish.
+\item \emph{$p=2$, planes over $\F_2$: the value $8$ is not attained.} All
+$140$ planes defined over $\F_2$ were run for $r\le13$. For $119$ of them $P$
+is a polynomial of degree $0,1,\dots,7$ ($19,22,18,20,12,12,8,8$ planes). For
+the other $21$, $P$ is a rational function $A/B$ with
+$(\deg A,\deg B)\in\{(0,1),(0,2),(1,1),(2,1),(2,2),(3,2)\}$ (after
+cancellation), i.e.\ at most $3$ eigenvalues in even and $2$ in odd degree,
+within the bounds $g_2+g_4=9$ and $g_3=5$. The maximum degree is $7$.
+\item \emph{$p=2$, planes over $\F_4$: one plane supports the value $8$.}
+Sixteen random planes with coefficients in $\F_4$ were run over $\F_{4^k}$,
+$k\le7$: for $13$ the coefficient of $T^7$ vanishes (apparent degree
+$\le6$), one is apparently not a polynomial, and two have coefficient
+$\pm2304$ at $T^7$. One of these two was continued to $k=8$ ($2^{32}$ points):
+$P=1+5T^2-14T^3-36T^4-976T^5+832T^6-2304T^7-4096T^8+O(T^9)$, with integer
+coefficients, $c_8=-4^6$, and the reciprocal roots of the degree-$8$
+truncation have absolute values $1,2,2,4,4,4,4,4$, the same pattern
+$(1,\sqrt q,\sqrt q,q^{\times5})$ as for $p=3$. There is no vanishing check
+beyond $T^8$ (a ninth term costs $2^{36}$ points).
 \end{itemize}
 \emph{What this does and does not establish.} In characteristic $3$ the
-value $8$ is attained (with two vanishing checks), as predicted. In
-characteristic $2$ the value $8$ was \emph{not} observed: this is compatible
-with the upper bound of Proposition~\ref{prop:four}, and with all planes over
-$\F_2$ and most over $\F_4$ being special (the non-general locus is a
-hypersurface of large degree, which can contain most points over a tiny
-field), but the equality $g_2(\sgn)=8$ in characteristic $2$ --- that is,
-Lemma~\ref{lem:char}(ii) in the wild case for $j=2$ --- remains
-\emph{numerically unconfirmed}. The statement ``$\le8$ for all planes'' could
-not be tested: for special planes the other degrees contribute and the
-computed range does not separate them.
+value $8$ is attained (with two vanishing checks). In characteristic $2$ it
+is supported by one plane over $\F_4$ through integrality and the weight
+pattern, but not by a vanishing check, so equality for $p=2$, $j=2$ is
+\emph{supported, not confirmed}. That no plane over $\F_2$ and few over $\F_4$
+reach $8$ is not anomalous: over $\F_3$ only $96$ of $1170$ planes do. No
+plane contradicts the upper bounds of Proposition~\ref{prop:four}; but the
+bound ``$\le8$ in degree $2$ for every plane'' was tested only in this weak,
+one-sided sense.
 
 \section{Lean}\label{sec:lean}
 The folder \texttt{lean/ff-komb/} (files \texttt{FFKomb.lean} and
@@ -762,7 +773,11 @@ main theorem depends only on the axioms \texttt{propext},
 preparing the present draft.) It formalizes: the inequality of
 Lemma~\ref{lem:ten}; the arithmetic in the proof of Theorem~\ref{thm:B}; the
 totals $3,108,5489,299216$ of Section~\ref{sec:num}(3) for $h\le4$; and the
-arithmetic of the threshold on $q$. It does \emph{not} formalize
+arithmetic of the threshold on $q$, in the form: for real $q>1$, $p\ge2$ and
+$q>9^{4p/(p-1)}$ there is $h_1$ with
+$h^2\,81^h\,q^{(h+h/p+2)/2}+4h^2q^{h/2}+2h^2<q^h/2$ for all $h\ge h_1$ (this
+implies \eqref{eq:E}, since $\delta\le h/p+1$; the explicit values in the
+remark after Theorem~\ref{thm:C} are not formalized). It does \emph{not} formalize
 Lemmas~\ref{lem:one}--\ref{lem:pair}, Theorems~\ref{thm:A} and \ref{thm:B}
 themselves, Sawin's propositions, or Deligne's theorem. No formalization of
 the cohomological arguments exists or is claimed.
@@ -799,6 +814,7 @@ normal variety is a space of invariants (used in Lemma~\ref{lem:semi}; as in
 \bibitem{BBD} A. Beilinson, J. Bernstein, P. Deligne, \emph{Faisceaux pervers}, Ast\'erisque 100 (1982).
 \bibitem{Del} P. Deligne, \emph{La conjecture de Weil. II}, Publ. Math. IH\'ES 52 (1980), 137--252.
 \bibitem{GWX} H. Gou, V. Y. Wang, M. W. Xu, \emph{Landau's problems through ratios of $L$-functions}, arXiv:2611.18825.
+\bibitem{HT} T. Hayata, T. Tsushima, \emph{Hardy--Littlewood tuples in polynomial and skew polynomial rings over fixed finite fields}, Zenodo record 25398922 (2026), abstract only consulted.
 \bibitem{Katz} N. M. Katz, \emph{Sums of Betti numbers in arbitrary characteristic}, Finite Fields Appl. 7 (2001), 29--44.
 \bibitem{Katz93} N. M. Katz, \emph{Affine cohomological transforms, perversity, and monodromy}, J. Amer. Math. Soc. 6 (1993), 149--222.
 \bibitem{Saw} W. Sawin, \emph{Square-root cancellation for sums of factorization functions over short intervals in function fields}, Duke Math. J. (2021); arXiv:1809.05137.

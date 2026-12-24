@@ -16,7 +16,7 @@
 **Yenilik.** Karar (B): kısmen biliniyor. Möbius/işaret karakteri tarafı sabit tek q için zaten biliniyor (Sawin–Shusterman 1808.04001; Gou–Wang–Xu 2611.18825 Önerme 7.3). İşaret dışındaki izotipik parçalar için üstel Betti sınırı ve yukarıdaki iddia, taranan literatürde bulunamadı. Tarama eksiksiz değil (Zenodo/Hexagon'daki yeni YZ destekli notların yalnızca özetleri görüldü). Ayrıntı: `novelty.md`.
 
 **Doğrulanan / doğrulanmayan.**
-- Doğrulanan (sayısal tutarlılık, ispat değil): karakter formülünün işaretleri ve tamsayılığı (n ≤ 9–11); V_4 içindeki doğrularda p = 2 için eşitlik 5/14/18; V_4 içindeki düzlemler: p = 3'te g_2(sgn) = 8 eşitliği gözlendi (4 düzlem, T^9 ve T^10 katsayıları sıfır); p = 2'de 8 GÖZLENMEDİ (F_2 üzerindeki 140 düzlemde en çok 7; F_4 üzerindeki 16 rastgele düzlem sonuçsuz) — üst sınırla çelişmiyor ama p = 2'de eşitlik sayısal olarak doğrulanmadı; Teorem B toplamları h ≤ 34.
+- Doğrulanan (sayısal tutarlılık, ispat değil): karakter formülünün işaretleri ve tamsayılığı (n ≤ 9–11); V_4 içindeki doğrularda p = 2 için eşitlik 5/14/18; V_4 içindeki düzlemler: p = 3'te g_2(sgn) = 8 eşitliği gözlendi (4 düzlem, T^9 ve T^10 katsayıları sıfır); p = 2'de F_2 üzerindeki 140 düzlemde en çok 7; F_4 üzerinde bir düzlemde 8 destekleniyor (c_8 = −4^6, kök modülleri 1,2,2,4,4,4,4,4) ama sıfırlanma kontrolü yok — p = 2'de eşitlik destekleniyor, kesinleşmedi; hiçbir düzlem üst sınırı aşmıyor; Teorem B toplamları h ≤ 34.
 - Dış girdilerin ifadeleri PDF metniyle karşılaştırıldı (Sawin Önerme 2.5, Lemma 3.6, Önerme 4.2; Wan–Zhang Lemma 2.3.3; Sawin 2102.09730 Lemma 2.7).
 - Doğrulanmayan: `main.tex` içindeki "What was not re-checked" bölümüne bakın.
 - **Derleme:** bu makinede pdflatex/xelatex/tectonic yok; `main.tex` derlenmedi. Yalnızca ortam/parantez dengesi betikle kontrol edildi.
@@ -29,11 +29,11 @@
 
 **Tool.** Theorem A: bounds for the multiplicity of any S_n-representation in H_c^*(X_{n,m,c}) by an explicit character pairing, in every characteristic; Theorem B: Σ_{a,b} B(π_{ab}) ≤ h²·81^h.
 
-**Status.** AI-generated, AI-refereed, not checked by any human expert. Only the arithmetic layer is machine-checked in Lean (`lean/ff-komb/`); the cohomological proof is not formalized. Plane test: the predicted value g_2(sgn) = 8 is attained for planes over F_3 but was not observed in characteristic 2 (max 7 over F_2; F_4 inconclusive). Not a solution of Erdős problem 430; a function-field analogue. Odd degree not treated. `main.tex` has **not been compiled** (no TeX installation on this machine); only a brace/environment balance check was run.
+**Status.** AI-generated, AI-refereed, not checked by any human expert. Only the arithmetic layer is machine-checked in Lean (`lean/ff-komb/`); the cohomological proof is not formalized. Plane test: the predicted value g_2(sgn) = 8 is attained for planes over F_3 (vanishing checks at T^9, T^10); in characteristic 2 it is supported by one F_4-plane (c_8 = −4^6, root moduli 1,2,2,4,4,4,4,4; no vanishing check) and not reached over F_2 (max 7). Not a solution of Erdős problem 430; a function-field analogue. Odd degree not treated. `main.tex` has **not been compiled** (no TeX installation on this machine); only a brace/environment balance check was run.
 
 **Novelty.** Verdict (B), partially known: the sign/Möbius side is known at fixed odd q; nothing was found for other isotypic parts or for the claim above, but the search is incomplete (see `novelty.md`).
 
 ## Files
-- `main.tex` — manuscript (author placeholder "[Yazar]").
+- `main.tex` — manuscript (author: Doruk Yüksel).
 - `novelty.md` — novelty search, verdict, arXiv/Palomar requirements with URLs.
-- `t4/` — plane test in V_4 over F_2: `planes.c`, `gf.h` (field tables, from the referee code), `brute.py` (independent check, r ≤ 3), `drive.py`, `ana.py`, data `S_r13.json` (F_2), `S3_r8.json` + `ext3_*.txt` (F_3), `S4_k7.json` (F_4).
+- `t4/` — plane tests in V_4: `planes.c` (F_2), `planes3.c` (F_3), `planes4.c` (F_4), `gf.h` (field tables, from the referee code), `brute*.py` (independent brute-force checks for small fields), `drive*.py`, `ana.py`, `roots.py`, data `S_r13.json` (F_2), `S3_r8.json` + `ext3_*.txt` (F_3), `S4_k7.json` (F_4).
