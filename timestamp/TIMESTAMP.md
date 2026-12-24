@@ -10,22 +10,25 @@ git ls-files | grep -v '^timestamp/' | LC_ALL=C sort | tr '\n' '\0' | xargs -0 s
 The time-stamping authority FreeTSA (https://freetsa.org) signed the SHA-256 hash of
 `SHA256SUMS`. Only this hash was sent; no file content left the machine.
 
-## Current version (v2)
+## Current version (v3)
 
 This token covers the current files, including `main.pdf`.
 
-- SHA-256 of `SHA256SUMS`: `ae8b9a1dba9bd776a1641d83d1bee0e55165a198ac5dc7eacce9fb99dcf65456`
-- Time in the token: **24 Dec 2026, 00:44:30.839 GMT** (accuracy ±500 ms)
-- Serial number: `0x0B164702`, policy `tsa_policy1`, status Granted
+- SHA-256 of `SHA256SUMS`: `d4543074a6bd24db7c898498aa231ab7d082fc883ceb6b281e8c5a9a1768b864`
+- Time in the token: **24 Dec 2026, 00:58:35.953 GMT** (accuracy ±500 ms)
+- Serial number: `0x0B165AAC`, policy `tsa_policy1`, status Granted
 
-## Earlier version (v1)
+## Earlier versions (v2, v1)
 
-The folder `v1/` keeps the first token, for an earlier version of the same files. In that
-version page 1 had a status box instead of the declaration on the use of AI.
+The folders `v2/` and `v1/` keep the earlier tokens, for earlier versions of the same files.
 
-- SHA-256 of `v1/SHA256SUMS`: `79b3d85bc2fff47f077959261837cb3cb25f94cde76d4780a5ef42af3864d8b2`
-- Time in the token: **24 Dec 2026, 00:39:18.602 GMT**; serial number `0x0B1640BE`
-- The files it covers are those of commit `29fb737` of this repository.
+- **v2**: SHA-256 of `v2/SHA256SUMS` `ae8b9a1dba9bd776a1641d83d1bee0e55165a198ac5dc7eacce9fb99dcf65456`;
+  time **24 Dec 2026, 00:44:30.839 GMT**; serial `0x0B164702`. It covers the files of commit
+  `19a7207`. In v3 the paragraphs on Hayata–Tsushima and Chen state more precisely what was
+  read.
+- **v1**: SHA-256 of `v1/SHA256SUMS` `79b3d85bc2fff47f077959261837cb3cb25f94cde76d4780a5ef42af3864d8b2`;
+  time **24 Dec 2026, 00:39:18.602 GMT**; serial `0x0B1640BE`. It covers the files of commit
+  `29fb737`. In that version page 1 had a status box instead of the declaration on the use of AI.
 
 ## Files
 
@@ -36,7 +39,7 @@ version page 1 had a status box instead of the declaration on the use of AI.
 | `SHA256SUMS.tsr` | the signed timestamp token returned by FreeTSA |
 | `tsa.crt` | FreeTSA's signing certificate, from https://freetsa.org/files/tsa.crt |
 | `cacert.pem` | FreeTSA's root certificate, from https://freetsa.org/files/cacert.pem |
-| `v1/` | the same five files for the earlier version |
+| `v2/`, `v1/` | the same five files for the earlier versions |
 
 ## How to verify
 
@@ -55,13 +58,16 @@ openssl ts -reply -in SHA256SUMS.tsr -text
 ```
 
 Step 2 should print `Verification: OK`. It was run on 24 Dec 2026 with OpenSSL 4.1.0 and gave
-`Verification: OK` for both v2 and v1. A warning that `tsa.crt` "is not a CA cert" is
+`Verification: OK` for v3, v2 and v1. A warning that `tsa.crt` "is not a CA cert" is
 expected, because it is the signing certificate, not a CA.
 
-To check v1:
-1. Run `git checkout 29fb737`.
-2. Run `shasum -a 256 -c` against the `v1/SHA256SUMS` file kept in the current version.
-3. Run the same `openssl ts -verify` command inside `timestamp/v1/`.
+To check an earlier version, check out the commit in which its token was the current one,
+then run the same three steps there:
+
+- v2: `git checkout 19a7207`
+- v1: `git checkout 8036f77` (this commit only added the token to the files of `29fb737`)
+
+Return with `git checkout main`.
 
 It is better not to rely on the certificate copies kept here. Download `tsa.crt` and
 `cacert.pem` from FreeTSA yourself and compare them. SHA-256 fingerprints of the copies here:
