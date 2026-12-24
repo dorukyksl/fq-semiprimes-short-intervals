@@ -1,0 +1,812 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Ql}{\mathbb{Q}_\ell}
+\newcommand{\A}{\mathbb{A}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\std}{\mathrm{std}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\pD}{{}^{p}\!D}
+\newcommand{\Hc}{H_c}
+\newcommand{\Lbar}{\overline{\Lambda}}
+\newcommand{\cY}{\mathcal{Y}}
+
+\title[Isotypic Betti bounds and products of two primes in short intervals]{Exponential bounds for isotypic Betti numbers of short-interval varieties, and products of two irreducible polynomials in short intervals over a fixed finite field}
+\author{[Yazar]}
+\date{24 December 2026. Draft, not submitted.}
+
+\begin{document}
+
+\begin{abstract}
+For Sawin's varieties $X_{n,m,c}$, which parametrise the roots of the monic
+polynomials of degree $n$ with $m$ prescribed leading coefficients, we bound the
+multiplicity of every representation $\rho$ of $S_n$ in each compactly supported
+cohomology group by an explicit character pairing $\Gamma_j(\rho)$, in every
+characteristic. For representations induced from trivial and sign characters of a
+Young subgroup with $r$ factors the bound is at most $(2r+1)^n/2$. As an
+application we show: for a fixed prime power $q=p^e>9^{4p/(p-1)}$ and all
+$h\ge h_1(q)$, every monic $n\in\F_q[t]$ of degree $2h$ has monic irreducible
+$P,Q$ of degree $h$ with $\deg(n-PQ)<h$ and $PQ\neq n$.
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{\parbox{0.97\textwidth}{\textbf{Status of this text (read first).}
+The statements and proofs in this manuscript were \emph{produced by AI language
+models} and were \emph{refereed only by AI language models}. \emph{No human
+expert has checked the proofs.} The proofs are \emph{not formalized}: only the
+elementary arithmetic layer (Lemma~\ref{lem:ten}, the inequality in
+Theorem~\ref{thm:B}, the threshold on $q$) is machine-checked in Lean
+(Section~\ref{sec:lean}); the cohomological arguments are not. The numerical tests of
+Section~\ref{sec:num} are consistency checks, not proofs. External results are
+quoted with theorem numbers and their hypotheses were compared with the text of
+the cited papers; what was \emph{not} re-checked is listed in
+Section~\ref{sec:notchecked}. The text should be treated as a claim awaiting
+expert verification, not as an established theorem.}}
+
+\section{Statements}
+
+Throughout, $p$ is a prime, $\kappa$ an algebraically closed field of
+characteristic $p$, and $\ell\ne p$ a prime. For $n\ge 1$ let $V_n\cong\A^n$ be
+the space of monic polynomials of degree $n$ and
+\[
+\sym=\sym_n:\A^n\to V_n,\qquad (a_1,\dots,a_n)\mapsto \prod_{i=1}^n (T-a_i),
+\]
+a finite morphism, invariant under $S_n$. For $1\le m<n$ and $c\in\kappa^m$ let
+$L_c\subset V_n$ be the affine subspace of codimension $m$ of polynomials
+$T^n+c_1T^{n-1}+\dots+c_mT^{n-m}+(\text{lower terms})$, and
+\[
+X_{n,m,c}=\sym^{-1}(L_c)\subset\A^n .
+\]
+This is the variety of \cite[\S2]{Saw} (there it is defined by
+$\prod(1-ua_i)\equiv 1+c_1u+\dots+c_mu^m \bmod u^{m+1}$, which is the same
+condition). $S_n$ acts on $X_{n,m,c}$ and on $\Hc^i(X_{n,m,c})=\Hc^i(X_{n,m,c},\Ql)$.
+All representations of $S_n$ are finite-dimensional over $\Ql$.
+
+For a permutation $\sigma\in S_n$ with cycle lengths $\nu_1,\dots,\nu_c$ and
+$j\ge1$ put
+\begin{equation}\label{eq:theta}
+\theta_j(\sigma)=\sum_{s=j}^{c}(-1)^{s-j}\binom{s-1}{j-1}\,s!\;e_s(\nu_1,\dots,\nu_c),
+\end{equation}
+where $e_s$ is the elementary symmetric polynomial. For a representation
+$\rho$ of $S_n$ with character $\chi_\rho$ put
+\[
+\Gamma_j(\rho)=(-1)^{n-j}\bigl(\langle\theta_j,\chi_\rho\rangle-\dim\rho^{S_n}\bigr).
+\]
+
+\begin{theorem}\label{thm:A}
+Let $n>m\ge1$, $c\in\kappa^m$, $k\ge0$, and let $\rho$ be a representation of
+$S_n$. Then $\Gamma_j(\rho)$ is a non-negative integer for $1\le j\le n$, and
+\[
+\dim\bigl(\Hc^{\,n-m+k}(X_{n,m,c})\otimes\rho\bigr)^{S_n}\;\le\;\Gamma_{m+k}(\rho)+[k=n-m]\cdot\dim\rho^{S_n}.
+\]
+Moreover $\bigl(\Hc^{\,i}(X_{n,m,c})\otimes\rho\bigr)^{S_n}=0$ for $i<n-m$.
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+Let $h\ge1$, $N=2h$, $c\in\kappa^h$, and for $0\le a,b\le h-1$ let
+$\pi_{ab}=\Ind_{S_h\times S_h}^{S_N}(\wedge^a\std_h\boxtimes\wedge^b\std_h)$,
+where $\std_h$ is the $(h-1)$-dimensional standard representation. Then
+\[
+B(\pi_{ab}):=\sum_i\dim\bigl(\Hc^i(X_{N,h,c})\otimes\pi_{ab}\bigr)^{S_N}\le 9^{2h},
+\qquad\text{hence}\qquad \sum_{a,b=0}^{h-1}B(\pi_{ab})\le h^2\,81^h .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:C}
+Let $q$ be a power of $p$ and $h\ge4$. Put
+$\delta=\lfloor 2h/p\rfloor-\lfloor h/p\rfloor$ and assume $\delta+1<h$ and
+\begin{equation}\label{eq:E}
+q^h-h^2\,81^h\,q^{(h+\delta+1)/2}\;>\;h^2\bigl(4q^{h/2}+2\bigr).
+\end{equation}
+Then for every monic $n\in\F_q[t]$ of degree $2h$ there are monic irreducible
+$P,Q\in\F_q[t]$ of degree $h$ with $\deg(n-PQ)<h$ and $PQ\ne n$.
+
+If $q>9^{4p/(p-1)}$, then there is $h_1=h_1(q)\ge4$ such that $\delta+1<h$ and
+\eqref{eq:E} hold for all $h\ge h_1$. In particular this applies to $q=2^e$
+with $e\ge26$, to $q=3^e$ with $e\ge13$, and to every $q>9^5=59049$ with $p\ge5$.
+\end{theorem}
+
+Only the even degree $2h$ is treated. The threshold $9^{4p/(p-1)}$ is
+$9^8=43\,046\,721$ for $p=2$ and $9^6=531\,441=3^{12}$ for $p=3$ (so $q=3^{12}$
+is excluded by the strict inequality), and it decreases to $81^2=6561$ as
+$p\to\infty$.
+
+\subsection*{Relation to earlier work}
+We do not claim more novelty than the following search supports; see the file
+\texttt{novelty.md} accompanying this draft for what was searched.
+
+\emph{Known.} Sawin \cite{Saw} proved the vanishing and weight statements for
+$\Hc^*(X_{n,m,c})$ used below and bounded the Betti numbers through Katz's
+bound \cite{Katz}, giving $3(k+2)^{n+m}$ for permutation representations with
+$k$ blocks and $3(n+2)^{n+m}$ in general; Wan and Zhang \cite[\S1.2, Remark
+(b)]{WZ} improved these to $(2k+2)^n$ and $(2n+2)^n$. These suffice at fixed $q$
+only for divisor functions; \cite[Introduction]{SawAP} states that the
+short-interval method of \cite{Saw} gave fixed-$q$ asymptotics only for the
+divisor function. For \emph{squarefree} moduli, \cite{SawAP} obtains
+exponential bounds for all factorization functions via characteristic cycles.
+For the \emph{sign} character (M\"obius function), cancellation in short
+intervals at fixed odd $q$ is known: Sawin--Shusterman \cite[Theorems 1.3,
+1.7]{SS}, and Gou--Wang--Xu \cite[Proposition 7.3]{GWX}, whose proof contains an
+exponential Betti bound for the sign local system obtained from the weak
+Lefschetz theorem of \cite{WZ} and a parametrisation by quadratic equations.
+Hence the case $\rho=\sgn$ of Theorem~\ref{thm:A} (which gives
+$\sum_j\Gamma_j(\sgn)=2\cdot3^{n-2}$) is an improvement of known results only
+in the constant, in the exponent of $q$, and in covering $p=2$. Bagshaw
+\cite[Theorem 2.5]{Bag} gives a level of distribution $\frac12+\frac1{62}$ for
+irreducible polynomials to arbitrary moduli at fixed odd $q$, which after
+$T\mapsto 1/T$ concerns primes (not products of two primes) in short intervals
+of length slightly below half the degree.
+
+\emph{Not found in the literature searched.} Exponential bounds for isotypic
+parts of $\Hc^*(X_{n,m,c})$ other than the sign character (Theorem~\ref{thm:A}
+with Lemma~\ref{lem:ten}), and Theorem~\ref{thm:C}. Theorem~\ref{thm:C} is an
+analogue for the modulus $T^{h+1}$ of the problem of representing residue
+classes by products of two primes; for squarefree moduli this is in
+\cite{SawAP,Xie}.
+
+The method of Theorem~\ref{thm:A} is that of \cite[Theorem 4.2.1]{WZ} (weak
+Lefschetz and specialisation), applied to the perverse sheaves
+$(\sym_*\Ql[n]\otimes\rho)^{S_n}$ on $V_n$ and to the family of \emph{linear}
+sections of $V_n$; the new input is the computation of the $S_n$-character of
+the general linear section (Lemmas~\ref{lem:bertini}--\ref{lem:char}).
+
+\section{Notation and the perverse sheaves $K_\rho$}
+
+Let $K=\sym_*\Ql[n]$ on $V_n$; it is perverse, since $\sym$ is finite and
+$\A^n$ is smooth of dimension $n$. $S_n$ acts on $K$. For a representation
+$\rho$ put $K_\rho=(K\otimes\rho)^{S_n}$, a direct summand of $K^{\dim\rho}$,
+hence perverse. For a closed subscheme $\Lambda\subset V_n$, proper base change
+and exactness of $S_n$-invariants on $\Ql[S_n]$-modules give
+\begin{equation}\label{eq:bc}
+\Hc^i(\Lambda,K_\rho)=\bigl(\Hc^{\,n+i}(\sym^{-1}\Lambda)\otimes\rho\bigr)^{S_n}.
+\end{equation}
+``Affine subspace'' means affine-linear subspace of $V_n\cong\A^n$. We use the
+perverse $t$-structure for the middle perversity and the notation
+$\pD^{\le0},\pD^{\ge0}$ of \cite{BBD}.
+
+\section{Perversity on sections, weak Lefschetz, semicontinuity}
+
+\begin{lemma}\label{lem:one}
+Let $\Lambda\subset V_n$ be a closed subscheme cut out by $j$ equations. Then
+$K_\rho|_\Lambda[-j]\in\pD^{\ge0}(\Lambda)$. If moreover $\dim\Lambda\le n-j$
+(for instance $\Lambda$ an affine subspace of codimension $j$), then
+$K_\rho|_\Lambda[-j]$ is perverse. In that case $\Hc^i(\Lambda,K_\rho[-j])=0$
+for $i<0$.
+\end{lemma}
+\begin{proof}
+Let $i:D\to Y$ be the inclusion of the zero locus of one function on an
+affine scheme $Y$, and $u:Y-D\to Y$ the complementary open immersion, which is
+affine. For $P$ perverse on $Y$, the triangle $u_!u^*P\to P\to i_*i^*P$ and the
+$t$-exactness of $u_!$ for an affine open immersion \cite[Corollaire
+4.1.10]{BBD} give $i^*P\in\pD^{[-1,0]}$; more generally $i^*[-1]$ is left
+$t$-exact. Applying this $j$ times gives the first claim. For the second,
+$K|_\Lambda[-j]=\sym_*(\Ql[n-j])$ on $\sym^{-1}\Lambda$, which has dimension
+$\le n-j$ because $\sym$ is finite; $\Ql[d]$ on a scheme of dimension $\le d$
+lies in $\pD^{\le0}$, and finite push-forward is $t$-exact. $K_\rho$ is a
+direct summand of a sum of copies of $K$. The vanishing is Artin's theorem
+\cite[Corollaire 4.1.2]{BBD} for the affine scheme $\Lambda$ and an object of
+$\pD^{\ge0}$.
+\end{proof}
+
+In particular $P_c:=K_\rho|_{L_c}[-m]$ is perverse and by \eqref{eq:bc}
+\begin{equation}\label{eq:deg}
+\Hc^k(L_c,P_c)=\bigl(\Hc^{\,n-m+k}(X_{n,m,c})\otimes\rho\bigr)^{S_n},
+\end{equation}
+which vanishes for $k<0$. This is the last assertion of Theorem~\ref{thm:A}.
+
+\begin{lemma}[Wan--Zhang {\cite[Lemma 2.3.3]{WZ}}]\label{lem:wl}
+Let $f:X\to\P^N$ be a quasi-finite morphism and $F\in\pD^{\le0}(X)$. For a
+sufficiently general hyperplane $B\subset\P^N$ the purity map
+$\Hc^{t-2}(f^{-1}B,F|_{f^{-1}B}(-1))\to\Hc^t(X,F)$ is surjective for $t=1$ and
+bijective for $t\ge2$.
+\end{lemma}
+
+This is quoted verbatim; in \cite{WZ} the proof is a reference to
+\cite[Lemma 3.8]{WZ23}. We apply it to $X=Y$ an affine subspace of $V_n$ of
+dimension $N$, $f$ the open immersion $Y\subset\P^N$, and $F$ a perverse sheaf.
+A general hyperplane of $\P^N$ meets $Y$ in a general affine hyperplane of $Y$.
+
+\begin{corollary}\label{cor:wl}
+Let $Y_0\subset V_n$ be an affine subspace of codimension $j_0$. There is a
+dense set of flags $Y_0\supset Y_1\supset\dots\supset Y_k$ of affine subspaces,
+$Y_i$ of codimension $j_0+i$, such that with $P_i=K_\rho|_{Y_i}[-j_0-i]$ one
+has, for $k\ge1$,
+\[
+\Hc^k(Y_0,P_0)\cong\Hc^{1}(Y_{k-1},P_{k-1}),\quad\text{and the latter is a quotient of }\Hc^0(Y_k,P_k);
+\]
+more precisely $\Hc^{t-1}(Y_{i+1},P_{i+1})\to\Hc^t(Y_i,P_i)$ is bijective for
+$t\ge2$ and surjective for $t=1$, for each $i$.
+\end{corollary}
+\begin{proof}
+$P_i$ is perverse by Lemma~\ref{lem:one} and $P_i|_{Y_{i+1}}=P_{i+1}[1]$, so
+Lemma~\ref{lem:wl} with $F=P_i$ reads as stated (Tate twists do not change
+dimensions). Iterate, choosing $Y_{i+1}$ general in $Y_i$.
+\end{proof}
+
+\begin{lemma}[Semicontinuity]\label{lem:semi}
+Let $B$ be a smooth irreducible variety of dimension $d$ over $\kappa$,
+$\varphi:\cY\to B$ an affine morphism and $M\in\pD^{\ge0}(\cY)$. Then for every
+point $b\in B(\kappa)$ the number $\dim\Hc^{-d}(\varphi^{-1}(b),M)$ is at most
+its value at a general point of $B$.
+\end{lemma}
+\begin{proof}
+This is the argument of \cite[Lemma 3.1]{WZ} (base a curve) and \cite[Lemma
+2.7]{SawAP} (perverse sheaf on a normal variety); we give it in the form
+needed. By Artin's theorem \cite[Corollaire 4.1.2]{BBD},
+$R\varphi_!M\in\pD^{\ge0}(B)\subset D^{\ge-d}(B)$. Let
+$F=\mathcal{H}^{-d}(R\varphi_!M)$, a constructible sheaf with stalks
+$F_b=\Hc^{-d}(\varphi^{-1}(b),M)$. For a proper closed $i_Z:Z\subset B$ we have
+$i_Z^!R\varphi_!M\in\pD^{\ge0}(Z)\subset D^{\ge-\dim Z}(Z)$, and
+$\mathcal{H}^{-d}(i_Z^!R\varphi_!M)=\mathcal{H}^0_Z(F)$ because
+$R\varphi_!M\in D^{\ge-d}$. As $-d<-\dim Z$, $F$ has no non-zero section
+supported on $Z$. Let $j:U\to B$ be a dense open set on which $F$ is lisse.
+Then $F\to j_*j^*F$ is injective. Since $B$ is normal, the stalk of
+$j_*j^*F$ at a geometric point $b$ is the space of invariants of the stalk of
+$F$ at a geometric generic point under a subgroup of the fundamental group of
+$U$, so its dimension is at most the rank of $F|_U$.
+\end{proof}
+
+\subsection*{The family of all affine subspaces}
+Fix $1\le j\le n$. Let $B_j$ be the space of $j$-tuples
+$(\ell_1,\dots,\ell_j)$ of affine-linear functions on $V_n$, so
+$B_j\cong\A^{j(n+1)}$, $d=j(n+1)$. Let
+$\cY_j=\{(f,\ell_1,\dots,\ell_j):\ell_i(f)=0\ \forall i\}\subset V_n\times B_j$
+and $\varphi:\cY_j\to B_j$ the projection, an affine morphism. The projection
+$\mathrm{pr}:\cY_j\to V_n$ is a vector bundle of rank $jn$: for fixed $f$,
+$\ell_i(f)=0$ is one linear condition on $\ell_i$ in which the constant term
+of $\ell_i$ has coefficient $1$. Hence $M:=\mathrm{pr}^*K_\rho[jn]$ is perverse
+on $\cY_j$, and for $b=(\ell_i)$ with $\Lambda_b=\{\ell_1=\dots=\ell_j=0\}$,
+\[
+\Hc^{-d}(\varphi^{-1}(b),M)=\Hc^{-j}(\Lambda_b,K_\rho)=\Hc^0(\Lambda_b,K_\rho[-j])
+=\bigl(\Hc^{\,n-j}(\sym^{-1}\Lambda_b)\otimes\rho\bigr)^{S_n}.
+\]
+
+\begin{definition}
+$g_j(\rho)$ is the value of
+$\dim(\Hc^{\,n-j}(\sym^{-1}\Lambda_b)\otimes\rho)^{S_n}$ for $b$ in a dense
+open subset of $B_j$ (it exists by constructibility of $R\varphi_!M$).
+\end{definition}
+
+\begin{proposition}\label{prop:four}
+For every affine subspace $\Lambda\subset V_n$ of codimension $j$ and every
+representation $\rho$,
+$\dim(\Hc^{\,n-j}(\sym^{-1}\Lambda)\otimes\rho)^{S_n}\le g_j(\rho)$.
+Consequently, for $n>m\ge1$, $c\in\kappa^m$, $0\le k\le n-m$:
+\[
+\dim\bigl(\Hc^{\,n-m+k}(X_{n,m,c})\otimes\rho\bigr)^{S_n}\le g_{m+k}(\rho).
+\]
+\end{proposition}
+\begin{proof}
+The first statement is Lemma~\ref{lem:semi} for $\varphi:\cY_j\to B_j$ at a
+point $b$ with $\Lambda_b=\Lambda$. (Points $b$ where $\Lambda_b$ has the wrong
+dimension are irrelevant: the lemma is applied at the given $b$ only.) For the
+second, by \eqref{eq:deg} and Corollary~\ref{cor:wl} with $Y_0=L_c$ there is an
+affine subspace $Y_k\subset L_c$ of codimension $m+k$ in $V_n$ with
+$\dim\Hc^k(L_c,P_c)\le\dim\Hc^0(Y_k,K_\rho|_{Y_k}[-m-k])$ (for $k=0$ take
+$Y_0=L_c$), and the right side is
+$\dim(\Hc^{\,n-m-k}(\sym^{-1}Y_k)\otimes\rho)^{S_n}\le g_{m+k}(\rho)$.
+\end{proof}
+
+\section{The general linear section}
+
+\begin{lemma}[Concentration]\label{lem:conc}
+Let $\rho$ be irreducible and non-trivial and $1\le j\le n$. There is a dense
+open $U_j\subset B_j$ such that for $b\in U_j$:
+$\Hc^i(\Lambda_b,K_\rho[-j])=0$ for $i\ne0$. Moreover there is a dense open
+subset of $B_j$ on which the virtual character
+$\theta^{b}_j(\sigma)=\sum_i(-1)^i\tr(\sigma\mid\Hc^i(\sym^{-1}\Lambda_b))$ is
+independent of $b$; call it $\theta_j^{\mathrm{gen}}$. Then
+\[
+g_j(\rho)=(-1)^{n-j}\langle\theta_j^{\mathrm{gen}},\chi_\rho\rangle .
+\]
+For $\rho$ trivial, $K_\rho=\Ql[n]$ and
+$\langle\theta_j^{\mathrm{gen}},1\rangle=1$.
+\end{lemma}
+\begin{proof}
+For $i<0$ the vanishing holds for every $b$ with $\operatorname{codim}\Lambda_b=j$
+by Lemma~\ref{lem:one}. Let $T_j\subset B_j$ be the set of $b$ with
+$\operatorname{codim}\Lambda_b=j$ and $\Hc^i(\Lambda_b,K_\rho[-j])=0$ for all
+$i\ge1$. It is constructible, because $R\varphi_!M$ is. We show by induction
+on $j$ that $T_j$ is dense, with $T_0=\{V_n\}$: indeed
+$\Hc^i(V_n,K_\rho)=(\Hc^{\,n+i}(\A^n)\otimes\rho)^{S_n}=0$ for all $i$, since
+$\Hc^*(\A^n)$ is one-dimensional, in degree $2n$, with trivial $S_n$-action,
+and $\rho$ is irreducible non-trivial. Let $b'=(\ell_1,\dots,\ell_{j-1})\in
+T_{j-1}$. By Lemma~\ref{lem:wl} (bijective range $t\ge2$) there is a dense
+open set of $\ell_j$ such that
+$\Hc^i(\Lambda_{(b',\ell_j)},K_\rho[-j])\cong\Hc^{i+1}(\Lambda_{b'},K_\rho[-j+1])=0$
+for $i\ge1$. So $T_j$ contains a subset of $B_j=B_{j-1}\times B_1$ whose fibre
+over each point of the dense set $T_{j-1}$ is dense in $B_1$; such a subset is
+dense in the product, since the projection is open. A dense constructible
+subset of an irreducible variety contains a dense open subset. The statement
+on $\theta_j^b$ follows from constructibility of the sheaves
+$R^i(\varphi\circ\widetilde{\sym})_!\Ql$ with their $S_n$-action, where
+$\widetilde{\sym}:\A^n\times_{V_n}\cY_j\to\cY_j$: on a dense open (connected)
+set they are lisse and the trace of $\sigma$ is locally constant. On the
+intersection of these open sets, \eqref{eq:bc} gives
+$g_j(\rho)=\dim\Hc^0(\Lambda_b,K_\rho[-j])=\sum_i(-1)^i\dim\Hc^i(\Lambda_b,K_\rho[-j])
+=(-1)^{n-j}\langle\theta_j^{\mathrm{gen}},\chi_\rho\rangle$. For trivial $\rho$,
+$(\Hc^*(\sym^{-1}\Lambda))^{S_n}=\Hc^*(\Lambda)$ and $\Lambda\cong\A^{n-j}$.
+\end{proof}
+
+The rest of this section proves $\theta^{\mathrm{gen}}_j=\theta_j$, the
+function in \eqref{eq:theta}.
+
+Let $W_d$ be the space of binary forms of degree $d$ in $(T,S)$,
+$\P^d=\P(W_d)\supset V_d$ (forms with non-zero $T^d$-coefficient, normalised to
+be monic, dehomogenised by $S=1$). For a composition
+$\lambda=(\lambda_1,\dots,\lambda_r)$ of $n'$ let
+\[
+\mu_\lambda:X_\lambda:=\prod_{i=1}^r\P^{\lambda_i}\to\P^{n'}
+\]
+be multiplication of forms. The quotient of $(\P^1)^{n'}$ by the Young
+subgroup $S_\lambda$ is $X_\lambda$, and the composite
+$(\P^1)^{n'}\to X_\lambda\to\P^{n'}$ is the extension
+$\overline{\sym}$ of $\sym$. Let $h_i$ be the hyperplane class of the $i$-th
+factor and $H=h_1+\dots+h_r=\mu_\lambda^*\mathcal{O}(1)$.
+
+\begin{lemma}[Bertini for the Young quotients]\label{lem:bertini}
+For a general linear subspace $\Lbar\subset\P^{n'}$ of codimension
+$j\le n'$, the scheme-theoretic preimage $Z_\lambda:=\mu_\lambda^{-1}(\Lbar)$ is
+smooth of pure dimension $n'-j$, a complete intersection of $j$ divisors of class $H$ in $X_\lambda$.
+This holds in every characteristic and for all compositions $\lambda$ of $n'$
+simultaneously.
+\end{lemma}
+\begin{proof}
+For $z\in X_\lambda$ let $r(z)$ be the number of distinct roots in $\P^1$ of
+the form $\mu_\lambda(z)$.
+
+(a) $\operatorname{rank}(d\mu_\lambda)_z\ge r(z)$. Indeed $\overline{\sym}$
+factors through $\mu_\lambda$, so it suffices to show that
+$d\,\overline{\sym}$ has rank $r$ at a point of $(\P^1)^{n'}$ with $r$
+distinct coordinates. Using the action of $\mathrm{PGL}_2$ we may assume no
+coordinate is $\infty$. Then $\partial\,\sym/\partial a_i=-f/(T-a_i)$ with
+$f=\prod(T-a_i)$, and for the distinct roots $\alpha$ of $f$ the polynomials
+$f/(T-\alpha)$ are linearly independent: if $e_\alpha$ is the multiplicity of
+$\alpha$, then $f/(T-\alpha)$ vanishes at $\alpha$ to order exactly
+$e_\alpha-1$ and all the others to order $e_\alpha$.
+
+(b) The locally closed set $X_\lambda^{(r)}=\{z:r(z)=r\}$ has dimension $\le r$,
+because $\mu_\lambda$ is finite and the forms with exactly $r$ distinct roots
+form an $r$-dimensional family.
+
+Let $y=\mu_\lambda(z)\in\Lbar$ and let $N^*\subset T^*_y\P^{n'}$ be the
+conormal space of $\Lbar$ at $y$, of dimension $j$. The $j$ pulled-back linear
+equations have independent differentials at $z$ if and only if
+$N^*\cap E_z=0$, where $E_z=\ker((d\mu_\lambda)_z^{T})$ has dimension
+$\le n'-r(z)$ by (a); in that case $Z_\lambda$ is smooth of codimension $j$ at
+$z$. The subspaces $\Lbar$ through a given $y$ correspond to
+$N^*\in\mathrm{Gr}(j,n')$, of dimension $j(n'-j)$, and those with
+$N^*\cap E\neq0$, $\dim E=e\le n'-r$, form a Schubert variety of codimension
+$\max(0,n'-j-e+1)\ge\max(0,r-j+1)$. Hence the set of bad pairs $(z,\Lbar)$ with
+$z\in X_\lambda^{(r)}$ has dimension at most
+$r+j(n'-j)-\max(0,r-j+1)\le j(n'-j)+j-1$
+(consider $r\ge j$ and $r<j$ separately). The Grassmannian of all $\Lbar$ has
+dimension $j(n'-j+1)=j(n'-j)+j$. So the bad $\Lbar$ lie in a proper closed
+subset. As $\mu_\lambda^*\mathcal{O}(1)=\mathcal{O}(1,\dots,1)$, $Z_\lambda$ is
+the intersection of $j$ divisors of class $H$. There are finitely many
+$\lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:seven}
+For $\Lbar$ as in Lemma~\ref{lem:bertini} and
+$\overline{Y}:=\overline{\sym}^{-1}(\Lbar)\subset(\P^1)^{n'}$ let
+$\bar\theta_j(\sigma)=\sum_i(-1)^i\tr(\sigma\mid H^i(\overline{Y}))$. Then
+\[
+\bigl\langle\bar\theta_j,\Ind_{S_\lambda}^{S_{n'}}1\bigr\rangle=\chi(Z_\lambda)
+=\int_{X_\lambda}\prod_{i=1}^r(1+h_i)^{\lambda_i+1}\cdot H^j(1+H)^{-j}.
+\]
+\end{lemma}
+\begin{proof}
+By Frobenius reciprocity the left side is
+$\sum(-1)^i\dim H^i(\overline{Y})^{S_\lambda}$. The map
+$\overline{Y}\to Z_\lambda$ is finite and its geometric fibres are single
+$S_\lambda$-orbits, so $H^*(\overline{Y})^{S_\lambda}=H^*(Z_\lambda)$
+(\'etale cohomology does not see nilpotents). $Z_\lambda$ is smooth
+projective with normal bundle $\mathcal{O}(H)^{j}$, hence
+$\chi(Z_\lambda)=\int_{Z_\lambda}c_{\mathrm{top}}(T_{Z_\lambda})
+=\int_{X_\lambda}c(T_{X_\lambda})(1+H)^{-j}H^j$, and
+$c(T_{X_\lambda})=\prod(1+h_i)^{\lambda_i+1}$.
+\end{proof}
+
+\subsection*{Class functions}
+For a function $\phi$ on positive integers (with values in a
+$\Q$-algebra, below $\Q[t]$) let $m_\phi$ be the class function
+$m_\phi(\sigma)=\prod_{\text{cycles of }\sigma}\phi(\text{length})$ on every
+$S_d$. We use the following standard facts:
+\begin{enumerate}
+\item[(F1)] $\langle m_\phi|_{S_d},1\rangle=[x^d]\exp\bigl(\sum_{k\ge1}\phi(k)x^k/k\bigr)$ and
+$\langle m_\phi|_{S_d},\sgn\rangle=[x^d]\exp\bigl(\sum_{k\ge1}(-1)^{k-1}\phi(k)x^k/k\bigr)$;
+\item[(F2)] the restriction of $m_\phi$ to a Young subgroup is the product of
+the $m_\phi$ of the factors, so
+$\langle m_\phi,\Ind(\boxtimes_i\rho_i)\rangle=\prod_i\langle m_\phi,\rho_i\rangle$;
+\item[(F3)] $\sum_{t=0}^{d}\Ind_{S_t\times S_{d-t}}^{S_d}(1\boxtimes m_\phi)=m_{1+\phi}$
+(the induced class function at $\sigma$ is the sum over the $\sigma$-stable
+subsets of size $t$, i.e.\ over sets of cycles);
+\item[(F4)] the characters $\Ind_{S_\lambda}^{S_d}1$, $\lambda\vdash d$, span the
+class functions on $S_d$.
+\end{enumerate}
+Let $\Phi_j:\Q[t]\to\Q$ be the linear map with
+$\Phi_j(t^s)=(-1)^{s-j}\binom{s-1}{j-1}s!$ for $s\ge j$ and $\Phi_j(t^s)=0$
+for $s<j$. For a nilpotent element $H$ of a commutative $\Q$-algebra,
+$\Phi_j(e^{tH})=\sum_{s\ge j}(-1)^{s-j}\binom{s-1}{j-1}H^s=H^j(1+H)^{-j}$.
+With $\phi(k)=1+kt$ one has $m_{1+kt}(\sigma)=\sum_s t^s e_s(\nu)$, so the
+function \eqref{eq:theta} is $\theta_j=\Phi_j(m_{1+kt})$ (applied
+coefficientwise).
+
+\begin{lemma}[The character]\label{lem:char}
+For all $n\ge1$ and $1\le j\le n$:
+\begin{enumerate}
+\item[(i)] $\bar\theta_j=\Phi_j(m_{2+kt})$ on $S_n$;
+\item[(ii)] $\theta_j^{\mathrm{gen}}=\Phi_j(m_{1+kt})=\theta_j$ on $S_n$.
+\end{enumerate}
+In particular $\theta^{\mathrm{gen}}_j$ does not depend on the characteristic.
+\end{lemma}
+\begin{proof}
+(i) By (F1), (F2),
+$\langle\Phi_j(m_{2+kt}),\Ind_{S_\lambda}1\rangle
+=\Phi_j\bigl(\prod_i[x^{\lambda_i}](1-x)^{-2}e^{tx/(1-x)}\bigr)$, and
+\[
+[x^{\lambda}](1-x)^{-2}e^{tx/(1-x)}=\sum_s\binom{\lambda+1}{s+1}\frac{t^s}{s!}
+=\int_{\P^\lambda}(1+h)^{\lambda+1}e^{th}.
+\]
+Hence the pairing equals
+$\int_{X_\lambda}\prod(1+h_i)^{\lambda_i+1}\Phi_j(e^{tH})$, which is the number
+in Lemma~\ref{lem:seven}. By (F4) the two class functions agree.
+
+(ii) Choose $\Lbar\subset\P^n$ general. Stratify $\overline{Y}$ by the set $I$
+of coordinates equal to $\infty$. The union of the strata with $|I|=t$ is
+$S_n$-stable, and the stratum with $I=\{1,\dots,t\}$, with its action of
+$S_t\times S_{n-t}$, is $\sym_{n-t}^{-1}$ of the affine part of
+$\Lbar\cap\P(S^t\cdot W_{n-t})$, with $S_t$ acting trivially. For general
+$\Lbar$ the subspace $\Lbar\cap\P(S^tW_{n-t})$ is a general subspace of
+codimension $j$ of $\P^{n-t}$ for all $t$ at once (empty if $n-t<j$), and its
+affine part is a general affine subspace of $V_{n-t}$ of codimension $j$. By
+additivity of compactly supported Euler characteristics with group action,
+\[
+\bar\theta_j^{(n)}=\sum_{t=0}^{n-j}\Ind_{S_t\times S_{n-t}}^{S_n}\bigl(1\boxtimes\theta_j^{\mathrm{gen},(n-t)}\bigr).
+\]
+By (F3) with $\phi=1+kt$ and (i), the class functions
+$\Phi_j(m^{(n')}_{1+kt})$ satisfy the same relation (they vanish for
+$n'<j$, being polynomials of degree $\le n'$ in $t$ before applying $\Phi_j$).
+The relation determines $\theta_j^{\mathrm{gen},(n)}$ from
+$\bar\theta_j^{(n)}$ and the $\theta_j^{\mathrm{gen},(n')}$ with $n'<n$ (the
+term $t=0$). Induction on $n$.
+\end{proof}
+
+No Lefschetz fixed point formula is used, so wild ramification of $\sym$ plays
+no role. (For $n=2$, $j=1$, $p=2$ a transposition has one fixed point on
+$\sym^{-1}\Lambda\cong\mathbb{G}_m$ and trace $2$.)
+
+\begin{lemma}[Pairings]\label{lem:pair}
+Put $A_\lambda(t)=\sum_s\binom{\lambda}{s}t^s/s!$, $B_0=1$, $B_1=1+t$ and
+$B_\mu(t)=\sum_{s=2}^{\mu}(-1)^{\mu-s}\binom{\mu-2}{s-2}t^s/s!$ for $\mu\ge2$.
+For compositions with $\sum\lambda_i+\sum\mu_i=n$,
+\[
+\bigl\langle\theta_j,\Ind_{S_\lambda\times S_\mu}^{S_n}(1\boxtimes\sgn)\bigr\rangle
+=\Phi_j\Bigl(\prod_iA_{\lambda_i}(t)\cdot\prod_iB_{\mu_i}(t)\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+By (F1), (F2) with $\phi=1+kt$:
+$[x^\lambda](1-x)^{-1}e^{tx/(1-x)}=A_\lambda(t)$ and
+$[x^\mu](1+x)e^{tx/(1+x)}=\sum_s\binom{1-s}{\mu-s}t^s/s!=B_\mu(t)$, using
+$\binom{1-s}{\mu-s}=(-1)^{\mu-s}\binom{\mu-2}{s-2}$ for $s\ge2$.
+\end{proof}
+
+For example $\langle\theta_j,1\rangle=1$ and, for $n\ge2$,
+$g_j(\sgn)=\sum_{s=\max(j,2)}^{n}\binom{s-1}{j-1}\binom{n-2}{s-2}$, so that
+$\sum_{j=1}^ng_j(\sgn)=2\cdot3^{n-2}$.
+
+\section{Proof of Theorems \ref{thm:A} and \ref{thm:B}}
+
+\begin{proof}[Proof of Theorem \ref{thm:A}]
+By Lemmas~\ref{lem:conc} and \ref{lem:char},
+$g_j(\rho)=(-1)^{n-j}\langle\theta_j,\chi_\rho\rangle\ge0$ for $\rho$
+irreducible non-trivial, and $\langle\theta_j,1\rangle=1$. Hence
+$\Gamma_j(\rho)=\sum g_j(\rho')$ over the non-trivial irreducible constituents
+$\rho'$ of $\rho$ with multiplicity; it is additive, non-negative and monotone
+under inclusion of representations. For the non-trivial constituents apply
+Proposition~\ref{prop:four}. For the trivial constituent,
+$\Hc^*(X_{n,m,c})^{S_n}=\Hc^*(L_c)$ is one-dimensional in degree $2(n-m)$.
+The vanishing for $i<n-m$ was shown after Lemma~\ref{lem:one}.
+\end{proof}
+
+\begin{lemma}\label{lem:ten}
+Let $\tau=\Ind_{S_\lambda\times S_\mu}^{S_n}(1\boxtimes\sgn)$ with $r$ non-zero
+parts in all. Then
+\[
+\sum_{j=1}^n|\langle\theta_j,\tau\rangle|\le\sum_{s=1}^{n}2^{s-1}r^s\binom ns=\frac{(2r+1)^n-1}{2}.
+\]
+\end{lemma}
+\begin{proof}
+$\sum_{j}|\Phi_j(t^s)|=s!\sum_{j=1}^s\binom{s-1}{j-1}=2^{s-1}s!$ for $s\ge1$,
+and $\Phi_j(1)=0$. The coefficients of $B_\mu$ are bounded in absolute value by
+those of $A_\mu$, since $\binom{\mu-2}{s-2}\le\binom\mu s$. With
+$\nu_1,\dots,\nu_r$ all the parts,
+\[
+s!\,[t^s]\prod_iA_{\nu_i}=\sum_{s_1+\dots+s_r=s}\binom{s}{s_1,\dots,s_r}\prod_i\binom{\nu_i}{s_i}
+\le r^s\sum_{s_1+\dots+s_r=s}\prod_i\binom{\nu_i}{s_i}=r^s\binom ns .
+\]
+Now use Lemma~\ref{lem:pair}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:B}]
+Since $\wedge^a(\Q^h)=\wedge^a\std_h\oplus\wedge^{a-1}\std_h$ and
+$\wedge^a(\Q^h)=\Ind_{S_{h-a}\times S_a}^{S_h}(1\boxtimes\sgn)$, we have
+$\pi_{ab}\subset\tau_{ab}:=\Ind_{S_{h-a}\times S_a\times S_{h-b}\times
+S_b}^{S_N}(1\boxtimes\sgn\boxtimes1\boxtimes\sgn)$, with at most $r=4$
+non-zero parts and $\dim\tau_{ab}^{S_N}\le1$. By Theorem~\ref{thm:A} (summed
+over $k=0,\dots,h$), monotonicity, and Lemma~\ref{lem:ten},
+\[
+B(\pi_{ab})\le\dim\pi_{ab}^{S_N}+\sum_{j=h}^{2h}\Gamma_j(\tau_{ab})
+\le1+\sum_{j=h}^{2h}\bigl(|\langle\theta_j,\tau_{ab}\rangle|+1\bigr)
+\le1+\frac{9^N-1}{2}+h+1\le9^N .
+\]
+There are $h^2$ pairs $(a,b)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:C}}\label{sec:C}
+
+Let $q$ be a power of $p$, $\kappa=\overline{\F}_q$, and let $M_d$ be the set
+of monic polynomials of degree $d$ in $\F_q[T]$. Let $\Lambda$ be the von
+Mangoldt function, $\Lambda(\pi^k)=\deg\pi$. Fix $h\ge4$ and $n\in M_{2h}$, and
+let $I=I(n,h)=\{f\in M_{2h}:\deg(f-n)<h\}$, so $I=I_c=L_c(\F_q)$ with
+$c_i$ the coefficient of $T^{2h-i}$ in $n$, $1\le i\le h$.
+
+\begin{lemma}[Division]\label{lem:div}
+For $g_1,g_2\in M_h$: $g_1g_2\in I$ if and only if $g_2=\lfloor n/g_1\rfloor$,
+the quotient in the division of $n$ by $g_1$. The map
+$g_1\mapsto\lfloor n/g_1\rfloor$ is a bijection of $M_h$.
+\end{lemma}
+\begin{proof}
+Write $n=g_1Q+R$ with $\deg R<h$; then $Q\in M_h$ and
+$g_1g_2-n=g_1(g_2-Q)-R$ has degree $\ge h$ unless $g_2=Q$. The condition is
+symmetric in $g_1,g_2$, so the map is an involution.
+\end{proof}
+
+Define
+$T(n;h)=\sum_{g\in M_h}\Lambda(g)\Lambda(\lfloor n/g\rfloor)
+=\sum_{f\in I}\sum_{f=g_1g_2,\ g_i\in M_h}\Lambda(g_1)\Lambda(g_2)$
+(ordered pairs).
+
+For a representation $\pi$ of $S_d$ and $f\in M_d$ let $F_\pi(f)$ be Sawin's
+factorization function \cite[Definition 3.1]{Saw}:
+$F_\pi(f)=\tr(\Frob_q,(V_f\otimes\pi)^{S_d})$, where $V_f$ is the free
+$\Ql$-module on the tuples $(a_1,\dots,a_d)\in\overline{\F}_q^{\,d}$ with
+$\prod(T-a_i)=f$.
+
+\begin{lemma}[{\cite[Lemma 3.6]{Saw}}]\label{lem:vm}
+For $f\in M_d$: $\Lambda(f)=\sum_{a=0}^{d-1}(-1)^aF_{\wedge^a\std_d}(f)$.
+\end{lemma}
+
+\begin{lemma}[Induction is convolution]\label{lem:conv}
+For representations $\sigma$ of $S_a$, $\tau$ of $S_b$ and $f\in M_{a+b}$:
+\[
+F_{\Ind_{S_a\times S_b}^{S_{a+b}}(\sigma\boxtimes\tau)}(f)=\sum_{f=g_1g_2,\ g_1\in M_a,\ g_2\in M_b}F_\sigma(g_1)F_\tau(g_2).
+\]
+\end{lemma}
+\begin{proof}
+Frobenius reciprocity gives
+$(V_f\otimes\Ind(\sigma\boxtimes\tau))^{S_{a+b}}\cong(V_f\otimes(\sigma\boxtimes\tau))^{S_a\times S_b}$,
+compatibly with $\Frob_q$. As an $S_a\times S_b$-module,
+$V_f=\bigoplus V_{g_1}\otimes V_{g_2}$ over the factorizations $f=g_1g_2$ over
+$\overline{\F}_q$ with $g_1$ monic of degree $a$ (split a tuple into its first
+$a$ and last $b$ entries). $\Frob_q$ permutes the summands and fixes exactly
+those with $g_1,g_2\in\F_q[T]$; only these contribute to the trace, and on
+each the invariants are $(V_{g_1}\otimes\sigma)^{S_a}\otimes(V_{g_2}\otimes\tau)^{S_b}$.
+(The case of trivial $\sigma,\tau$ is \cite[Lemma 3.8]{Saw}.)
+\end{proof}
+
+By Lemmas~\ref{lem:vm} and \ref{lem:conv},
+\begin{equation}\label{eq:T}
+T(n;h)=\sum_{a,b=0}^{h-1}(-1)^{a+b}\sum_{f\in I_c}F_{\pi_{ab}}(f).
+\end{equation}
+
+\begin{proposition}[Sawin]\label{prop:saw}
+Assume $\delta+1<h$, $\delta=\lfloor2h/p\rfloor-\lfloor h/p\rfloor$. For every
+representation $\pi$ of $S_{2h}$ and every $c\in\F_q^h$,
+\[
+\Bigl|\sum_{f\in I_c}F_\pi(f)-q^h\dim\pi^{S_{2h}}\Bigr|\le B(\pi)\,q^{(h+\delta+1)/2},
+\qquad B(\pi)=\sum_i\dim(\Hc^i(X_{2h,h,c})\otimes\pi)^{S_{2h}} .
+\]
+\end{proposition}
+\begin{proof}
+This is \cite[Proposition 4.2]{Saw} with $(n,m)=(2h,h)$. Its proof uses:
+the Grothendieck--Lefschetz trace formula for
+$(\rho_*\Ql\otimes\pi)^{S_{2h}}$ on $X/S_{2h}=L_c$; Deligne's bound
+\cite[Th\'eor\`eme 1]{Del} (as cited in \cite{Saw}) that the eigenvalues of $\Frob_q$ on
+$\Hc^i$ have absolute value $\le q^{i/2}$; and \cite[Proposition 2.5]{Saw}:
+$\Hc^i(X_{n,m,c})=0$ for $n-m+\lfloor n/p\rfloor-\lfloor m/p\rfloor+1<i<2(n-m)$,
+and, \emph{provided} $\lfloor n/p\rfloor-\lfloor m/p\rfloor+1<n-m$,
+$\Hc^{2(n-m)}(X_{n,m,c})=\Ql(-(n-m))$ with trivial $S_n$-action. The
+proviso is exactly $\delta+1<h$; the statement of
+\cite[Proposition 4.2]{Saw} does not repeat it, so we impose it.
+Proposition 2.5 of \cite{Saw} is stated for an arbitrary field $\kappa$, any
+$\ell$ invertible in $\kappa$, and an arbitrary $c\in\kappa^m$.
+\end{proof}
+
+The hypothesis $\delta+1<h$ holds for $h\ge4$ when $p=2$
+($\delta=\lceil h/2\rceil$) and for $h\ge3$ when $p\ge3$
+($\delta\le\lceil h/p\rceil$ for $p=3$, and $\delta\le h/p+1$ in general).
+
+\begin{proof}[Proof of Theorem \ref{thm:C}]
+By Frobenius reciprocity $\dim\pi_{ab}^{S_{2h}}=[a=b=0]$, because the
+$\wedge^a\std_h$, $0\le a\le h-1$, are pairwise non-isomorphic irreducible
+representations and only $a=0$ is trivial. By \eqref{eq:T},
+Proposition~\ref{prop:saw} and Theorem~\ref{thm:B},
+\[
+|T(n;h)-q^h|\le\sum_{a,b}B(\pi_{ab})\,q^{(h+\delta+1)/2}\le h^2\,81^h\,q^{(h+\delta+1)/2}.
+\]
+Each term of $T(n;h)$ is at most $h^2$. The number of proper prime powers in
+$M_h$ is at most $\sum_{d\le h/2}q^d/d\le2q^{h/2}$; so at most $2q^{h/2}$
+terms have $g_1$ a proper prime power, and by the bijection of
+Lemma~\ref{lem:div} at most $2q^{h/2}$ have $g_2=\lfloor n/g_1\rfloor$ a proper
+prime power. A non-zero term with $g_1g_2=n$ has both $g_i$ prime powers of
+degree $h$; there are at most two such ordered pairs. Hence, under
+\eqref{eq:E}, $T(n;h)>h^2(4q^{h/2}+2)$ and some term has $g_1=P$, $g_2=Q$
+irreducible of degree $h$ with $PQ\in I$, $PQ\ne n$.
+
+For the last assertion, $\delta\le h/p+1$, so the left side of \eqref{eq:E}
+is at least $q^h\bigl(1-h^2\,q\,(81\,q^{-(1-1/p)/2})^h\bigr)$, and
+$81\,q^{-(1-1/p)/2}<1$ exactly when $q>81^{2p/(p-1)}=9^{4p/(p-1)}$; the right
+side of \eqref{eq:E} is $O(h^2q^{h/2})$.
+\end{proof}
+
+\begin{remark}
+Floating-point evaluation of \eqref{eq:E} (not a proof): the last $h$ at which
+it fails is $217$ for $q=2^{26}$, $79$ for $q=2^{27}$, $47$ for $q=3^{13}$,
+$20$ for $q=3^{14}$, $158$ for $q=5^7$, $20$ for $q=7^6$, $60$ for $q=10007$.
+No uniformity as $q$ decreases to the threshold is claimed. Theorem~\ref{thm:C}
+does not exclude $P=Q$.
+\end{remark}
+
+\section{Numerical tests}\label{sec:num}
+
+All tests are consistency checks carried out by the AI referees and by the
+author of this draft; code is in the accompanying folders. None is a proof.
+\begin{enumerate}
+\item \emph{Signs and integrality.} $(-1)^{n-j}\langle\theta_j,\chi_\lambda\rangle$
+was computed with the Murnaghan--Nakayama rule for all $\lambda\vdash n\le9$
+(independently, $n\le11$) and all $j$: it is a non-negative integer for
+$\lambda$ non-trivial, $\pm1$ for $\lambda$ trivial, and $\dim\lambda$ at
+$j=n$.
+\item \emph{Values.} $g_j(\sgn)$, $j=1,\dots,n$: $(1,1)$; $(2,3,1)$;
+$(4,8,5,1)$; $(8,20,18,7,1)$; $(16,48,56,32,9,1)$ for $n=2,\dots,6$; row sums
+$2\cdot3^{n-2}$.
+\item \emph{Theorem \ref{thm:B}.} The exact right-hand side of
+Theorem~\ref{thm:A}, summed over $a,b$ and degrees, is
+$3,\,108,\,5489,\,299216,\,16981249,\,989618048$ for $h=1,\dots,6$, and is
+$\le81^h$ for all $h\le34$.
+\item \emph{Lines in $V_4$, $p=2$ (two-sided).} For $\F_2$-rational lines
+$f_0+tf_1$ and sums over $t\in\F_{2^r}$, $r\le23$, the $L$-functions of the
+$\sgn$, $\Ind_{S_3\times S_1}(\sgn\boxtimes1)$ and
+$\Ind_{S_2\times S_2}(\sgn\boxtimes\sgn)$ parts are polynomials of degree
+exactly $5$, $14$, $18$ on $5$ of $14$ lines, and of smaller degree on the
+others; the predictions $g_3$ are $5$, $9+5$, $4+9+5$.
+\item \emph{Planes in $V_4$, $p=2,3$.} See Section~\ref{sec:planes}.
+\item \emph{$X_{6,3,c}$, $p=2$, $\Ind(\sgn\boxtimes\sgn)$, $r\le10$:} at most
+about $9$ eigenvalues are visible against bounds $338+286+120+20$ (one-sided,
+weak).
+\end{enumerate}
+
+\subsection{Planes in $V_4$}\label{sec:planes}
+For a plane $\Lambda=f_0+sf_1+tf_2\subset V_4$ ($j=2$) the prediction is
+$g_2(\sgn)=8$: for a general plane, $P(T):=\exp(-\sum_rS_rT^r/r)$ with
+$S_r=\sum_{s,t\in\F_{q^r}}\mu(f_0+sf_1+tf_2)$ should be a polynomial of degree
+$8$ (the $\sgn$-part sits in $\Hc^2$ only), and for every plane the
+$\Hc^2$-part has dimension $\le8$. Programs: \texttt{t4/planes.c},
+\texttt{planes3.c}, \texttt{planes4.c}, each checked against brute-force
+factorisation for small fields.
+\begin{itemize}
+\item \emph{$p=3$, equality attained.} All $1170$ planes defined over $\F_3$
+were run for $r\le8$ (with $\mu(f)=\chi_2(\operatorname{disc}f)$). The
+coefficient of $T^8$ in $P$ is non-zero for $111$ planes. Four of them were
+continued to $r=10$: $P$ has integer coefficients, degree exactly $8$, leading
+coefficient $\pm3^6$, and the coefficients of $T^9$ and $T^{10}$ vanish (two
+independent checks each), e.g.\ $f_0=T^4+2T^3+T$, $f_1=T^3+T^2$, $f_2=T^3+T+1$
+with $P=1+T-4T^2-13T^3+18T^4+189T^5+567T^7+729T^8$. Two planes with
+apparent degree $7$ were also continued; the coefficients of $T^8,T^9,T^{10}$
+vanish.
+\item \emph{$p=2$, planes over $\F_2$: equality not attained.} All $140$
+planes defined over $\F_2$ were run for $r\le13$. For $119$ of them $P$ is a
+polynomial of degree $0,1,\dots,7$ ($19,22,18,20,12,12,8,8$ planes); for $21$
+planes $P$ is not a polynomial within the computed range (contributions of
+$\Hc^3$, $\Hc^4$). No plane has degree $8$; the maximum is $7$.
+\item \emph{$p=2$, planes over $\F_4$: inconclusive.} Sixteen random planes
+with coefficients in $\F_4$ were run over $\F_{4^k}$, $k\le7$: for $13$ the
+coefficient of $T^7$ vanishes and the apparent degree is at most $6$; two have
+coefficient $\pm2304$ at $T^7$ (not a power of $2$ up to sign, so the degree is
+at least $8$ if $P$ is a polynomial); one is apparently not a polynomial.
+Seven terms cannot confirm degree $8$.
+\end{itemize}
+\emph{What this does and does not establish.} In characteristic $3$ the
+value $8$ is attained (with two vanishing checks), as predicted. In
+characteristic $2$ the value $8$ was \emph{not} observed: this is compatible
+with the upper bound of Proposition~\ref{prop:four}, and with all planes over
+$\F_2$ and most over $\F_4$ being special (the non-general locus is a
+hypersurface of large degree, which can contain most points over a tiny
+field), but the equality $g_2(\sgn)=8$ in characteristic $2$ --- that is,
+Lemma~\ref{lem:char}(ii) in the wild case for $j=2$ --- remains
+\emph{numerically unconfirmed}. The statement ``$\le8$ for all planes'' could
+not be tested: for special planes the other degrees contribute and the
+computed range does not separate them.
+
+\section{Lean}\label{sec:lean}
+The folder \texttt{lean/ff-komb/} (files \texttt{FFKomb.lean} and
+\texttt{FFThreshold.lean}) contains a Lean~4 formalization of the
+\emph{arithmetic layer only}. According to the session that produced it, both
+files compile with Lean 4.36 and Mathlib (commit \texttt{fc4f59e}), and every
+main theorem depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. (This was not re-run while
+preparing the present draft.) It formalizes: the inequality of
+Lemma~\ref{lem:ten}; the arithmetic in the proof of Theorem~\ref{thm:B}; the
+totals $3,108,5489,299216$ of Section~\ref{sec:num}(3) for $h\le4$; and the
+arithmetic of the threshold on $q$. It does \emph{not} formalize
+Lemmas~\ref{lem:one}--\ref{lem:pair}, Theorems~\ref{thm:A} and \ref{thm:B}
+themselves, Sawin's propositions, or Deligne's theorem. No formalization of
+the cohomological arguments exists or is claimed.
+
+\section{What was not re-checked}\label{sec:notchecked}
+The following were used as stated in the sources or as standard facts, and
+were not re-derived:
+\begin{itemize}
+\item \cite[Lemma 2.3.3]{WZ} (weak Lefschetz for $\pD^{\le0}$ and a
+quasi-finite map), whose proof in \cite{WZ} is a citation of
+\cite[Lemma 3.8]{WZ23}; \cite{WZ23} itself was not read. The underlying
+identity $i^!=i^*(-1)[-2]$ for a general hyperplane in characteristic $p$
+(Deligne; Katz \cite{Katz93}, Corollary A.5 as cited in \cite[Theorem 2.3.2]{WZ}) was not re-checked.
+\item \cite[Corollaires 4.1.2, 4.1.10]{BBD} (Artin vanishing, $t$-exactness
+for affine morphisms): quoted from memory of the standard numbering, not
+compared with the text.
+\item \cite[Th\'eor\`eme 1]{Del}: used as quoted in \cite{Saw}.
+\item \cite[Proposition 2.5]{Saw} and its inputs (Lemmas 2.1--2.4 there, SGA~7
+XI and XIII, semiperversity of vanishing cycles): the statement and its
+hypotheses were compared with the text; the proof was followed by an AI
+referee but the SGA~7 inputs were not checked.
+\item $\chi(Z)=\int c_{\mathrm{top}}(T_Z)$ for smooth projective $Z$ in
+characteristic $p$ ($\ell$-adic Euler characteristic); the Schubert-variety
+codimension used in Lemma~\ref{lem:bertini}; the symmetric-function facts
+(F1)--(F4).
+\item The statement that the stalk of $j_*$ of a lisse sheaf at a point of a
+normal variety is a space of invariants (used in Lemma~\ref{lem:semi}; as in
+\cite[Lemma 2.7]{SawAP}).
+\item Odd degree, and any uniformity in $q$, are not treated.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Bag} C. Bagshaw, \emph{Bilinear Kloosterman sums in function fields and the distribution of irreducible polynomials}, arXiv:2401.10399.
+\bibitem{BBD} A. Beilinson, J. Bernstein, P. Deligne, \emph{Faisceaux pervers}, Ast\'erisque 100 (1982).
+\bibitem{Del} P. Deligne, \emph{La conjecture de Weil. II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{GWX} H. Gou, V. Y. Wang, M. W. Xu, \emph{Landau's problems through ratios of $L$-functions}, arXiv:2611.18825.
+\bibitem{Katz} N. M. Katz, \emph{Sums of Betti numbers in arbitrary characteristic}, Finite Fields Appl. 7 (2001), 29--44.
+\bibitem{Katz93} N. M. Katz, \emph{Affine cohomological transforms, perversity, and monodromy}, J. Amer. Math. Soc. 6 (1993), 149--222.
+\bibitem{Saw} W. Sawin, \emph{Square-root cancellation for sums of factorization functions over short intervals in function fields}, Duke Math. J. (2021); arXiv:1809.05137.
+\bibitem{SawAP} W. Sawin, \emph{Square-root cancellation for sums of factorization functions over squarefree progressions in $\F_q[t]$}, Acta Math. (2024); arXiv:2102.09730.
+\bibitem{SS} W. Sawin, M. Shusterman, \emph{On the Chowla and twin primes conjectures over $\F_q[T]$}, Ann. of Math. 196 (2022); arXiv:1808.04001.
+\bibitem{WZ} D. Wan, D. Zhang, \emph{Betti number bounds for varieties and exponential sums}, Adv. Math. 490; arXiv:2501.12623.
+\bibitem{WZ23} D. Wan, D. Zhang, the paper cited as [WZ23] in \cite{WZ} (not consulted).
+\bibitem{Xie} L. Xie, \emph{On a conjecture of Erd\H{o}s over function fields}, arXiv:2510.17612.
+\end{thebibliography}
+
+\end{document}
