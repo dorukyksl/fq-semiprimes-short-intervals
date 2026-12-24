@@ -1,4 +1,4 @@
-# ff-komb — fable-G1 §5–§6 ve fable-R3 §3'ün aritmetik/kombinatorik katmanı (Lean 4 + Mathlib)
+# ff-komb — kanıtın aritmetik/kombinatorik katmanı / arithmetic layer of the proof (Lean 4 + Mathlib)
 
 > **English summary.** This folder formalizes in Lean 4 + Mathlib only the arithmetic /
 > combinatorial layer of the proof in `../../main.tex`: Lemma 10 (the `((2r+1)^n − 1)/2`
@@ -6,8 +6,8 @@
 > for h ≤ 4, and the threshold `q > 9^{4p/(p−1)}`. It states **nothing** about finite-field
 > polynomials, irreducibility, cohomology or Theorem C, and assumes no such statement as a
 > hypothesis. The numbers "G1 Lemma k" and "G1 Proposition 4" below agree with `main.tex` ("G1 Corollary 2.1" is Corollary 1 there); "R3 §3" is the
-> threshold argument at the end of the proof of Theorem C. The files were written by an AI
-> model; the comparison of the formal statements with the paper was done by an AI model.
+> threshold argument at the end of the proof of Theorem C. The correspondence between the
+> formal statements and the paper has not been checked by a human expert.
 
 
 Bu klasör kanıtın **yalnızca** `ℚ[X]` polinomları, binom katsayıları ve gerçel sayı eşitsizlikleriyle
